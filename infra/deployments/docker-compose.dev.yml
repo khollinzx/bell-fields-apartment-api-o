@@ -1,0 +1,33 @@
+services:
+  dedukt-backend:
+    image: ghcr.io/princeps-finance/bell-fields
+    container_name: dedukt-backend
+    env_file: example.env
+    ports:
+      - '7072:80'
+    networks:
+      - app_network
+  redis:
+    image: 'redis:alpine'
+    ports:
+      - '6379:6379'
+    volumes:
+      - 'sail-redis:/data'
+    networks:
+      - app_network
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      retries: 3
+      timeout: 5s
+
+networks:
+  app_network:
+    name: app_network
+    external: true
+    driver: bridge
+volumes:
+  sail-redis:
+    driver: local

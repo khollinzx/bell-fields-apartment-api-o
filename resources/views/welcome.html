@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Templates - Apartment Booking</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: "#656946", secondary: "#10B981" },
+                    borderRadius: {
+                        none: "0px",
+                        sm: "4px",
+                        DEFAULT: "8px",
+                        md: "12px",
+                        lg: "16px",
+                        xl: "20px",
+                        "2xl": "24px",
+                        "3xl": "32px",
+                        full: "9999px",
+                        button: "8px",
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+        .head-color {
+            background-color: #656946;
+        }
+        .foot-color {
+            background-color: #edd8c7;
+        }
+        .email-container {
+            max-width: 600px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .countdown-box {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #3B82F6;
+            color: white;
+            border-radius: 8px;
+        }
+        input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="radio"]:checked {
+            border-color: #3B82F6;
+            background-color: white;
+            box-shadow: inset 0 0 0 4px #3B82F6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 py-8">
+<div class="container mx-auto px-4">
+    <!-- Booking Confirmation Email -->
+    <div id="confirmation-template" class="email-container mx-auto bg-white rounded-lg overflow-hidden">
+        <div class="mb-6 overflow-x-auto">
+            <p class="w-full">Invoice : 9984839939</p>
+            <table class="w-full border-collapse">
+                <thead class="bg-gray-50">
+                <tr>
+                    <th
+                        class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200"
+                    >
+                        Apartment Name
+                    </th>
+                    <th
+                        class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200"
+                    >
+                        No. of Guests
+                    </th>
+                    <th
+                        class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200"
+                    >
+                        Price
+                    </th>
+                    <th
+                        class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200"
+                    >
+                        Duration
+                    </th>
+                    <th
+                        class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200"
+                    >
+                        Total Amount (N)
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="hover:bg-gray-50">
+                    <td
+                        class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+                    >
+                        Skyline Luxury Apartment
+                    </td>
+                    <td
+                        class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+                    >
+                        2
+                    </td>
+                    <td
+                        class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+                    >
+                        $220.00/night
+                    </td>
+                    <td
+                        class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+                    >
+                        5 nights
+                    </td>
+                    <td
+                        class="px-4 py-3 text-sm font-medium text-gray-700 border-b border-gray-200"
+                    >
+                        $1,250.00
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="mb-6 overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <tr>
+                        <td class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200">Discount:</td>
+                        <td class="px-4 py-3 text-right text-sm font-semibold text-gray-700 border-b border-gray-200">N{{ $discount }}</td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200">Service Charge:</td>
+                        <td class="px-4 py-3 text-right text-sm font-semibold text-gray-700 border-b border-gray-200">N{{ $fee }}</td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200">Caution Fee:</td>
+                        <td class="px-4 py-3 text-right text-sm font-semibold text-gray-700 border-b border-gray-200">N{{ $fee }}</td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b border-gray-200">Total:</td>
+                        <td class="px-4 py-3 text-right text-sm font-semibold text-gray-700 border-b border-gray-200">N{{ $total }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const radioButtons = document.querySelectorAll('input[name="template"]');
+        const templates = {
+            confirmation: document.getElementById("confirmation-template"),
+            thankyou: document.getElementById("thankyou-template"),
+            reminder: document.getElementById("reminder-template"),
+        };
+        function showSelectedTemplate() {
+            const selectedValue = document.querySelector(
+                'input[name="template"]:checked',
+            ).value;
+            // Hide all templates
+            Object.values(templates).forEach((template) => {
+                template.classList.add("hidden");
+            });
+            // Show selected template
+            templates[selectedValue].classList.remove("hidden");
+        }
+        // Add event listeners to radio buttons
+        radioButtons.forEach((radio) => {
+            radio.addEventListener("change", showSelectedTemplate);
+        });
+        // Show initial template
+        showSelectedTemplate();
+    });
+</script>
+</body>
+</html>

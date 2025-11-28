@@ -1,0 +1,3 @@
+@section('policies')
+
+@endsection

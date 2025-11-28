@@ -1,0 +1,77 @@
+FROM php:8.2-fpm
+
+# Install required system packages and PHP extensions
+RUN apt-get update && apt-get install -y \
+        nginx \
+        libpng-dev \
+        libzip-dev \
+        libonig-dev \
+        libxml2-dev \
+        libicu-dev \
+        zip unzip git \
+        libfreetype6-dev \
+        libjpeg62-turbo-dev \
+     && docker-php-ext-install \
+        pdo_mysql \
+        gd \
+        zip \
+        opcache \
+        bcmath \
+        pcntl \
+        shmop \
+        sockets \
+        sysvmsg \
+        sysvsem \
+        sysvshm \
+        intl
+
+# Install Nginx
+RUN apt-get install -y nginx
+
+# Configure Nginx to serve PHP files
+RUN rm /etc/nginx/sites-enabled/default
+COPY nginx.conf /etc/nginx/sites-enabled/default
+
+
+# Install Composer
+RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" \
+    && php composer-setup.php --install-dir=/usr/local/bin --filename=composer \
+    && php -r "unlink('composer-setup.php');"
+
+# Set the working directory
+WORKDIR /var/www/html
+
+# Copy the code into the container
+COPY . /var/www/html/
+
+# Install dependencies
+RUN composer install
+
+# Set the permissions for the storage and bootstrap directories
+RUN chgrp -R www-data storage bootstrap/cache && \
+    chmod -R ug+rwx storage bootstrap/cache
+
+RUN echo "max_file_uploads=100" >> /usr/local/etc/php/conf.d/docker-php-ext-max_file_uploads.ini
+RUN echo "post_max_size=5G" >> /usr/local/etc/php/conf.d/docker-php-ext-post_max_size.ini
+RUN echo "upload_max_filesize=5G" >> /usr/local/etc/php/conf.d/docker-php-ext-upload_max_filesize.ini
+
+RUN echo "file_uploads = On\n" \
+    "memory_limit = 500M\n" \
+    "upload_max_filesize = 500M\n" \
+    "post_max_size = 500M\n" \
+    "max_execution_time = 600\n" \
+    > /usr/local/etc/php/conf.d/upload.ini#
+
+# RUN php artisan optimize:clear
+RUN php artisan passport:key --force
+#RUN php artisan passport:client --personal
+RUN php artisan storage:link
+RUN chmod 644 storage/oauth-private.key storage/oauth-public.key
+
+COPY infra/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Expose port 80
+EXPOSE 80
+
+# Start Nginx and PHP-FPM
+CMD service nginx start && php-fpm && /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf && --restart=on-failure
